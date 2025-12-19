@@ -1,0 +1,110 @@
+// main style
+@import '__vars';
+
+
+@font-face {
+    font-family: "Khand";
+    src: url('../media/fonts/Khand/Khand-Regular.ttf');
+    font-style: normal;
+    font-weight: normal;
+}
+
+
+*,
+::before,
+::after {
+    margin: 0;
+    padding: 0;
+    // font-family: khand;
+    text-decoration: none;
+    border: none;
+    box-sizing: border-box;
+}
+
+.body {
+    height: 75vh;
+    width: 100vw;
+    background-image: url('/frontend/assets/media/imges/bg2.svg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 100px;
+    height: 80px;
+    background-color: #CADBF9;
+
+    // &-left {}
+
+    &-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        &__button {
+            width: 90px;
+            height: 30px;
+            font-weight: bold;
+            color: $textcolor;
+            background-color: #7f98ef;
+            border-radius: 24px;
+            cursor: pointer;
+        }
+    }
+}
+
+
+.main {
+
+    &-aside {
+        display: flex;
+        justify-content: center;
+        width: 50px;
+        height: 100vh;
+        background-color: #a3c5fe;
+
+        &-nav {
+            &__list {
+                display: flex;
+                flex-direction: column;
+
+                .active-link {
+                    filter: brightness(0) invert(1);
+                }
+
+                :hover {
+                    filter: brightness(0) invert(1);
+                }
+
+                &-link {
+                    display: grid;
+                    place-content: center;
+                    width: 50px;
+                    height: 50px;
+
+                }
+            }
+        }
+    }
+
+    // &-content {}
+}
+
+// media
+@media (max-width: 1024px) {
+    .headerMedia {
+        padding: 0 75px;
+    }
+}
+
+@media (max-width: 768px) {
+    .headerMedia {
+        padding: 0 50px;
+    }
+}
+
+@media (max-width: 480px) {}

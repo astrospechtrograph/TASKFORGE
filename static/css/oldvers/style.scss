@@ -1,0 +1,257 @@
+// main style
+@import '__vars';
+
+
+@font-face {
+    font-family: "Khand";
+    src: url('../media/fonts/Khand/Khand-Regular.ttf');
+    font-style: normal;
+    font-weight: normal;
+}
+
+
+*,
+::before,
+::after {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    border: none;
+    font-style: khand;
+    box-sizing: border-box;
+}
+
+.wrapper {
+    margin: 0 auto;
+    max-width: 70%;
+}
+
+.body {
+    overflow: hidden;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    margin-top: auto;
+    height: 126px;
+    width: 100vw;
+    border-top: 1px solid #B7CAED;
+    background-color: #EAF0FB;
+
+
+    &__box {
+        margin-left: 110px;
+        display: flex;
+        gap: 36px;
+
+        &-link {
+            color: #B7CAED;
+        }
+    }
+}
+
+// Page404
+
+.headerPage404 {
+    display: flex;
+    align-items: center;
+    height: 76px;
+    background-color: #CADBF9;
+
+
+    &__logo {
+        margin-left: 110px;
+    }
+}
+
+.mainPage404 {
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    background-image: url(../media/img/background.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    &-content {
+        max-width: 700px;
+        max-height: 500px;
+        margin-top: 74px;
+        border-radius: 10px;
+        border: 2px solid #CADBF9;
+
+
+        &__heading {
+            display: flex;
+            align-self: center;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+
+            &-color {
+                color: #7F98EF;
+            }
+        }
+
+        &__img-box {
+            background-color: #fff;
+
+            &-left {
+                float: left;
+            }
+
+            &-right {
+                float: right;
+            }
+        }
+
+        &__button {
+            width: 150px;
+            height: 50px;
+            border-radius: 10px;
+            color: #FFFFFF;
+            background-color: #92B7F5;
+            cursor: pointer;
+        }
+    }
+}
+
+// PageRegistration
+
+.headerPageRegistration {
+    display: flex;
+    align-items: center;
+    height: 76px;
+    background-color: #CADBF9;
+
+
+    &__logo {
+        margin-left: 110px;
+    }
+}
+
+.mainPageRegistration {
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    background-color: #EAF0FB;
+
+    &-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        max-width: 700px;
+        min-width: 440px;
+        height: 500px;
+        margin-top: 100px;
+        border-radius: 30px;
+        background-color: #fff;
+
+
+        &__heading {
+            margin-top: 38px;
+            font-size: 20px;
+        }
+
+
+        &__fieldsInput {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        &__fieldInput {
+            padding-left: 34px;
+            width: 400px;
+            height: 60px;
+            font-size: 14px;
+            border-radius: 15px;
+            background-color: #EFEFEF;
+        }
+
+        &__otherReg {
+            display: flex;
+            gap: 20px;
+        }
+
+        &__button {
+            width: 250px;
+            height: 50px;
+            color: #FFFFFF;
+            background-color: #92B7F5;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+    }
+}
+
+
+// PageAuthentication
+
+.headerPageAuthentication {
+    display: flex;
+    align-items: center;
+    height: 76px;
+    background-color: #CADBF9;
+
+
+    &__logo {
+        margin-left: 110px;
+    }
+}
+
+.mainPageAuthentication {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px 200px;
+    height: 100vh;
+    background-color: #EAF0FB;
+
+    &-content {
+        max-width: 700px;
+        height: 500px;
+        border-radius: 30px;
+        background-color: #fff;
+    }
+}
+
+// media
+
+@media (max-width: 1024px) {
+    .headingMedia {
+        font-size: 38px;
+    }
+
+    .logoMedia {
+        margin-left: 70px;
+    }
+
+    .footer-boxMedia {
+        margin-left: 70px;
+    }
+}
+
+@media (max-width: 768px) {
+    .headingMedia {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .headingMedia {
+        font-size: 24px;
+    }
+
+    .logoMedia {
+        margin-left: 40px;
+    }
+
+    .footer-boxMedia {
+        margin-left: 40px;
+    }
+}

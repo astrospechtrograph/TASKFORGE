@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+    Создание проекта
+{% endblock title %}
+
+
+{% block content %}
+    <h1>Создание нового проекта!</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form }}
+        <button type='submit'>Создать проект</button>
+    </form>
+{% endblock content %}
+        

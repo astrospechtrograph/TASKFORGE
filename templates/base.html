@@ -1,0 +1,124 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+    
+<body>
+    <header class="header headerMedia"> 
+        <div class="header-left">
+            <a href='{% url "home" %}'> 
+                <img src="{% static 'images/logo.svg' %}" alt="photo" class="header-left__logo">
+            </a>
+        </div>
+        
+        
+            
+        <div class="header-right">
+            {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}">
+                    <button class="header-right__button">
+                        ВЫЙТИ
+                    </button>
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">
+                    <button class="header-right__button">
+                        ВОЙТИ
+                    </button>
+                </a>
+            {% endif %}
+
+            <img src="{% static 'images/account.svg' %}" alt="photo" class="header-right__personalPhoto">
+            {% if user.is_authenticated %}<a href=""><p class="header-userText">{{user.username}}</p></a>{% endif %}
+        </div>
+    </header>
+
+
+    <main class="main">
+        <aside class="main-aside">
+            <nav class="main-aside__nav">
+                <details class="main-aside__details">
+                    <summary class="main-aside__details-heading">
+                        <img src="{% static 'images/nav.svg' %}" alt="photo">
+                    </summary>
+
+                    <ul class="main-aside__details-box">
+                        <div class="main-aside__details-block">
+                            <a href="#">Главная</a>
+                        </div>
+
+                        <div class="main-aside__details-block">
+                            <a href="#">Прайс</a>
+                        </div>
+
+                        <div class="main-aside__details-block">
+                            <a href="#">О нас</a>
+                        </div>
+
+                        <div class="main-aside__details-block">
+                            <a href="#">Помощь</a>
+                        </div>
+                    </ul>
+
+                </details>
+
+                <ul class="main-aside__nav-list">
+                    <div class="main-aside__nav-linkBox">
+                        <img src="{% static 'images/home.svg' %}" alt="photo" class="main-aside__nav-linkImg">
+                    </div>
+
+                    <div class="main-aside__nav-linkBox">
+                        <img src="{% static 'images/price.svg' %}" alt="photo" class="main-aside__nav-linkImg">
+                    </div>
+
+                    <div class="main-aside__nav-linkBox">
+                        <img src="{% static 'images/aboutUs.svg' %}" alt="photo" class="main-aside__nav-linkImg">
+                    </div>
+
+                    <div class="main-aside__nav-linkBox">
+                        <img src="{% static 'images/help.svg' %}" alt="photo" class="main-aside__nav-linkImg">
+                    </div>
+                </ul>
+            </nav>
+        </aside>
+        {% block content %}
+                
+        {% endblock content %}
+    </main>
+    
+    <footer class="footer">
+        <div class="footer__box">
+            <a href="/frontend/pages/politicConfedition.html" class="footer__link footerLinkMedia">
+                Политика конфиденциальности
+            </a>
+
+            <a href="#" class="footer__link footerLinkMedia">
+                Условия пользования
+            </a>
+
+            <a href="#" class="footer__link footerLinkMedia">
+                © 2025 ООО "TaskForge". Все права защищены.
+            </a>
+        </div>
+    </footer>
+
+    {% comment %} фиксер {% endcomment %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+        document.body.style.display = 'none';
+        document.body.offsetHeight;
+        document.body.style.display = '';
+        }, 10);
+    });
+    </script>
+</body>
+
+</html>

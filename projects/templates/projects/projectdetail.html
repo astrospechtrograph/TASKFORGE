@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Подробнее о проекте
+{% endblock title %}
+    
+
+
+{% block content %}
+    {% if project.owner == user %}
+        <h1>Название проекта: {{ project.title }}</h1><br>
+        <h1>Описание проекта: {{ project.decription }}</h1><br>
+        
+        {% for task in tasks %}
+            <h2>{{ task }}</h2><br>
+        {% endfor %}
+        <br>
+        <a href="{% url 'create-task' project.pk %}">добавить задание</a>
+        <br>
+        <br>
+        <br>
+        в общем заданий: {{ task_stats.total }}<br>
+        Заданий к выполнению: {{ task_stats.todo }}<br>
+        Заданий в прогрессе: {{ task_stats.in_progress }}<br>
+        Заданий сделано: {{ task_stats.done }}<br>
+    {% endif %}
+{% endblock content %}
+    

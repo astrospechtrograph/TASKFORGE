@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Главная страница
+{% endblock title %}
+    
+
+
+{% block content %}
+    <div class="main-content">
+        <h2 class="main-content__heading main-content__heading-up headingMedia">
+            Ваши IT-Проекты достойны лучшего
+        </h2>
+        <h2 class="main-content__heading main-content__heading-down headingMedia">
+            управления. Откройте для себя
+            <pre> </pre><span class="main-content__heading-styleLogo">
+                <span class="main-content__heading-styleLogo-color">Task</span>Forge
+            </span>
+        </h2>
+
+                
+
+        <p class="main-content__text textMedia">
+            Оптимизируйте каждый этап разработки. Увеличьте продуктивность. Превращайте идеи в реальность с
+            беспрецедентной легкостью.
+        </p>
+        
+        <a href='{% url "projects" %}'><button class="someButton1">Проекты</button></a>
+
+    </div>
+{% endblock content %}
+    
